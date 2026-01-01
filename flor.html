@@ -1,0 +1,449 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Día de Flores Amarillas</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        :root {
+            --yellow-primary: #FFD700;
+            --yellow-light: #FFF8DC;
+            --yellow-petal: #F4E04D;
+            --green-stem: #4CAF50;
+            --green-leaf: #66BB6A;
+            --bg-dark: #0a0f0a;
+            --bg-gradient: radial-gradient(ellipse at center, #1a2f1a 0%, #0a0f0a 70%);
+            --text-primary: #FFD700;
+            --text-secondary: #B8860B;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px; 
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        /* Escena de flores */
+        .garden-scene {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            opacity: 1;
+        }
+        /* Partículas flotantes */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--yellow-primary);
+            border-radius: 50%;
+            opacity: 0;
+            animation: sparkle 4s infinite ease-in-out;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: translateY(0) scale(0); }
+            50% { opacity: 1; transform: translateY(-20px) scale(1); }
+        }
+        /* Flores */
+        .flower-container {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 40px;
+        }
+        .flower-svg {
+            opacity: 0;
+            transform: translateY(50px);
+            animation: growFlower 2s ease-out forwards;
+        }
+        .flower-svg:nth-child(1) { animation-delay: 0.5s; }
+        .flower-svg:nth-child(2) { animation-delay: 1s; }
+        .flower-svg:nth-child(3) { animation-delay: 1.5s; }
+
+        @keyframes growFlower {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Texto inspiracional */
+        .inspiration-text {
+            position: absolute;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--text-primary);
+            font-size: 1.4rem;
+            font-weight: 500;
+            text-align: center;
+            opacity: 0;
+            animation: fadeInText 1s ease 3s forwards;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+        .heart-text {
+            color: #ff4757;
+            font-size: 1.6rem;
+            display: block;
+            margin-top: 10px;
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        @keyframes fadeInText {
+            to { opacity: 1; }
+        }
+        /* Sección de mensajes (lado derecho) */
+        .message-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.5s ease;
+            width: 380px;
+            flex-shrink: 0;
+        }
+        .message-section.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .message-card {
+            background: rgba(26, 47, 26, 0.8);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            position: relative;
+        }
+        .reveal-btn {
+            background: linear-gradient(135deg, var(--yellow-primary), #DAA520);
+            color: #1a1a1a;
+            border: none;
+            padding: 18px 35px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+        .reveal-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.4);
+        }
+        .reveal-btn.clicked {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+        }
+        .message-text {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: var(--text-primary);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+            white-space: pre-line;
+            margin-top: 20px;
+            padding: 15px;
+            border-left: 3px solid var(--yellow-primary);
+            background: rgba(255, 215, 0, 0.05);
+            border-radius: 0 15px 15px 0;
+        }
+        .message-text.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .postdata-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+            margin-top: 20px;
+        }
+        .postdata-section.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .postdata-btn {
+            background: linear-gradient(135deg, #ff6b6b, #ee5253);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.3);
+            transition: all 0.4s ease;
+            width: 100%;
+        }
+
+        .postdata-btn.clicked {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+        }
+
+        .postdata-text {
+            font-style: italic;
+            color: #FFE082;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease;
+            margin-top: 15px;
+            white-space: pre-line;
+            padding: 15px;
+            background: rgba(255, 224, 130, 0.1);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 224, 130, 0.2);
+        }
+
+        .postdata-text.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Ajuste para móviles */
+/* Ajuste para móviles */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column; /* Diseño en columna */
+        align-items: center;
+        gap: 25px;
+    }
+
+    /* Ajustar flores */
+    .garden-scene {
+        width: 100%;
+        max-width: 350px;
+        height: auto;
+        position: relative;
+    }
+
+    /* Texto amarillo y rojo debajo de las flores */
+    .inspiration-text {
+        position: relative; /* Ahora fluye en el flujo natural */
+        top: auto;
+        left: auto;
+        transform: none;
+        margin-top: 15px;
+        text-align: center;
+        z-index: 5; /* Para que quede por encima si algo se superpone */
+    }
+
+    /* Contenedor de flores */
+    .flower-container {
+        flex-wrap: wrap;
+        gap: 20px;
+        position: relative;
+        z-index: 1; /* Mantener flores debajo del texto */
+    }
+
+    /* Mensajes debajo del texto */
+    .message-section {
+        width: 100%;
+        max-width: 400px;
+        order: 3;
+        margin-top: 20px;
+    }
+
+    /* Botones compactos */
+    .reveal-btn,
+    .postdata-btn {
+        font-size: 1rem;
+        padding: 14px 25px;
+    }
+
+    /* Texto más pequeño */
+    .message-text,
+    .postdata-text {
+        font-size: 0.95rem;
+    }
+}
+
+
+
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- LADO IZQUIERDO: Flores -->
+        <div class="garden-scene" id="gardenScene">
+            <div class="particles" id="particles"></div>
+            
+            <div class="inspiration-text">
+                Mejor tarde que nunca
+                <span class="heart-text">La intención cuenta</span>
+            </div>
+            
+            <div class="flower-container">
+                <!-- Flor 1 -->
+                <svg class="flower-svg" width="120" height="200" viewBox="0 0 120 200">
+                    <rect x="57" y="60" width="6" height="140" fill="#4CAF50" rx="3"/>
+                    <ellipse cx="45" cy="120" rx="15" ry="8" fill="#66BB6A" transform="rotate(-30 45 120)"/>
+                    <ellipse cx="75" cy="140" rx="15" ry="8" fill="#66BB6A" transform="rotate(30 75 140)"/>
+                    <g transform="translate(60,60)">
+                        <ellipse cx="0" cy="-25" rx="12" ry="25" fill="#F4E04D" transform="rotate(0)"/>
+                        <ellipse cx="0" cy="-25" rx="12" ry="25" fill="#F4E04D" transform="rotate(60)"/>
+                        <ellipse cx="0" cy="-25" rx="12" ry="25" fill="#F4E04D" transform="rotate(120)"/>
+                        <ellipse cx="0" cy="-25" rx="12" ry="25" fill="#F4E04D" transform="rotate(180)"/>
+                        <ellipse cx="0" cy="-25" rx="12" ry="25" fill="#F4E04D" transform="rotate(240)"/>
+                        <ellipse cx="0" cy="-25" rx="12" ry="25" fill="#F4E04D" transform="rotate(300)"/>
+                        <circle cx="0" cy="0" r="8" fill="#DAA520"/>
+                    </g>
+                </svg>
+
+                <!-- Flor 2 -->
+                <svg class="flower-svg" width="140" height="220" viewBox="0 0 140 220">
+                    <rect x="67" y="70" width="6" height="150" fill="#4CAF50" rx="3"/>
+                    <ellipse cx="50" cy="130" rx="18" ry="10" fill="#66BB6A" transform="rotate(-25 50 130)"/>
+                    <ellipse cx="85" cy="150" rx="18" ry="10" fill="#66BB6A" transform="rotate(25 85 150)"/>
+                    <g transform="translate(70,70)">
+                        <ellipse cx="0" cy="-30" rx="15" ry="30" fill="#FFD700" transform="rotate(0)"/>
+                        <ellipse cx="0" cy="-30" rx="15" ry="30" fill="#FFD700" transform="rotate(45)"/>
+                        <ellipse cx="0" cy="-30" rx="15" ry="30" fill="#FFD700" transform="rotate(90)"/>
+                        <ellipse cx="0" cy="-30" rx="15" ry="30" fill="#FFD700" transform="rotate(135)"/>
+                        <ellipse cx="0" cy="-30" rx="15" ry="30" fill="#FFD700" transform="rotate(180)"/>
+                        <ellipse cx="0" cy="-30" rx="15" ry="30" fill="#FFD700" transform="rotate(225)"/>
+                        <ellipse cx="0" cy="-30" rx="15" ry="30" fill="#FFD700" transform="rotate(270)"/>
+                        <ellipse cx="0" cy="-30" rx="15" ry="30" fill="#FFD700" transform="rotate(315)"/>
+                        <circle cx="0" cy="0" r="10" fill="#B8860B"/>
+                    </g>
+                </svg>
+
+                <!-- Flor 3 -->
+                <svg class="flower-svg" width="110" height="190" viewBox="0 0 110 190">
+                    <rect x="52" y="55" width="6" height="135" fill="#4CAF50" rx="3"/>
+                    <ellipse cx="40" cy="115" rx="14" ry="7" fill="#66BB6A" transform="rotate(-35 40 115)"/>
+                    <ellipse cx="70" cy="135" rx="14" ry="7" fill="#66BB6A" transform="rotate(35 70 135)"/>
+                    <g transform="translate(55,55)">
+                        <ellipse cx="0" cy="-22" rx="10" ry="22" fill="#F4E04D" transform="rotate(0)"/>
+                        <ellipse cx="0" cy="-22" rx="10" ry="22" fill="#F4E04D" transform="rotate(72)"/>
+                        <ellipse cx="0" cy="-22" rx="10" ry="22" fill="#F4E04D" transform="rotate(144)"/>
+                        <ellipse cx="0" cy="-22" rx="10" ry="22" fill="#F4E04D" transform="rotate(216)"/>
+                        <ellipse cx="0" cy="-22" rx="10" ry="22" fill="#F4E04D" transform="rotate(288)"/>
+                        <circle cx="0" cy="0" r="7" fill="#DAA520"/>
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+        <!-- LADO DERECHO: Mensaje -->
+        <div class="message-section" id="messageSection">
+            <div class="message-card">
+                <button class="reveal-btn" id="revealBtn">
+                    Pulsa aquí para ver
+                </button>
+                
+                <div class="message-text" id="messageText">
+INSERTAR MENSAJE AQUÍ
+                </div>
+                
+                <div class="postdata-section" id="postdataSection">
+                    <button class="postdata-btn" id="postdataBtn">
+                        ✨ Eso no es todo...
+                    </button>
+                    
+                    <div class="postdata-text" id="postdataText">
+P.D. : INSERTAR POSDATA AQUI
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const messageSection = document.getElementById('messageSection');
+        const revealBtn = document.getElementById('revealBtn');
+        const messageText = document.getElementById('messageText');
+        const postdataSection = document.getElementById('postdataSection');
+        const postdataBtn = document.getElementById('postdataBtn');
+        const postdataText = document.getElementById('postdataText');
+
+        // Partículas mágicas
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.top = (Math.random() * 40 + 30) + '%';
+                    particle.style.animationDelay = Math.random() * 2 + 's';
+                    particle.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                    
+                    particlesContainer.appendChild(particle);
+                    
+                    setTimeout(() => {
+                        if (particle.parentNode) particle.remove();
+                    }, 5000);
+                }, i * 200);
+            }
+        }
+
+        setTimeout(createParticles, 2000);
+        setInterval(createParticles, 6000);
+
+        // Mostrar la sección de mensajes después de 6s (sin ocultar flores)
+        setTimeout(() => {
+            messageSection.classList.add('show');
+        }, 6000);
+
+        // Botón principal
+        revealBtn.addEventListener('click', () => {
+            revealBtn.textContent = 'Revelando...';
+            revealBtn.classList.add('clicked');
+            setTimeout(() => {
+                messageText.classList.add('show');
+            }, 500);
+            setTimeout(() => {
+                postdataSection.classList.add('show');
+            }, 4500);
+        });
+
+        // Botón de posdata
+        postdataBtn.addEventListener('click', () => {
+            postdataBtn.textContent = '✨ ¡Revelado!';
+            postdataBtn.classList.add('clicked');
+            setTimeout(() => {
+                postdataText.classList.add('show');
+            }, 500);
+        });
+    </script>
+</body>
+</html>
